@@ -1,6 +1,11 @@
 from django.contrib import admin
 
-from .models import InternshipRequest
+from .models import InternshipRequest, StudentProfile
+
+
+@admin.register(StudentProfile)
+class StudentProfileAdmin(admin.ModelAdmin):
+    list_display = ('id', 'student_id', 'user', 'major', 'gpa')
 
 
 @admin.register(InternshipRequest)
