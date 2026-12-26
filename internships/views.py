@@ -1,7 +1,9 @@
 # internships/views.py
+from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
+from rest_framework.filters import SearchFilter
 from rest_framework.response import Response
 
 from .models import InternshipRequest, StudentProfile
@@ -22,6 +24,9 @@ class StudentProfileViewSet(viewsets.ModelViewSet):
 class InternshipRequestViewSet(viewsets.ModelViewSet):
     queryset = InternshipRequest.objects.select_related('student__user').order_by('id')
     serializer_class = InternshipRequestSerializer
+    filter_backends = [DjangoFilterBackend, SearchFilter]
+    filterset_fields = ['status']
+    search_fields = ['company_name']
 
     def _set_status(self, new_status):
         internship_req = self.get_object()
