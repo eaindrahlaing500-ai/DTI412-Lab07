@@ -40,7 +40,6 @@ INSTALLED_APPS = [
 
     # 3rd Party Packages
     'rest_framework',
-    'django_filters',
 
     # Local Applications
     'accounts',
