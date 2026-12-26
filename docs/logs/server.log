@@ -1,0 +1,62 @@
+Performing system checks...
+
+System check identified no issues (0 silenced).
+December 26, 2026 - 09:14:21
+Django version 6.1.4, using settings 'config.settings'
+Starting WSGI development server at http://127.0.0.1:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.1/howto/deployment/
+[26/Dec/2026 09:14:21] "GET /api-auth/login/ HTTP/1.1" 200 2700
+[26/Dec/2026 09:14:26] "GET /api-auth/login/?next=/api/v1/ HTTP/1.1" 200 2708
+[26/Dec/2026 09:14:31] "POST /api-auth/login/ HTTP/1.1" 302 0
+[26/Dec/2026 09:14:31] "GET /api/v1/ HTTP/1.1" 200 6043
+[26/Dec/2026 09:14:31] "GET /api-auth/login/?next=/api/v1/ HTTP/1.1" 200 2708
+[26/Dec/2026 09:14:33] "POST /api-auth/login/ HTTP/1.1" 302 0
+[26/Dec/2026 09:14:33] "GET /api/v1/ HTTP/1.1" 200 6043
+[26/Dec/2026 09:14:34] "GET /api-auth/login/?next=/api/v1/ HTTP/1.1" 200 2708
+[26/Dec/2026 09:14:36] "POST /api-auth/login/ HTTP/1.1" 302 0
+[26/Dec/2026 09:14:36] "GET /api/v1/ HTTP/1.1" 200 6043
+[26/Dec/2026 09:14:36] "GET /api/v1/ HTTP/1.1" 200 6043
+[26/Dec/2026 09:14:37] "GET /api/v1/students/ HTTP/1.1" 200 9759
+[26/Dec/2026 09:14:38] "POST /api/v1/students/ HTTP/1.1" 201 10114
+[26/Dec/2026 09:14:39] "GET /api/v1/requests/ HTTP/1.1" 200 13387
+[26/Dec/2026 09:14:39] "POST /api/v1/requests/ HTTP/1.1" 201 12539
+[26/Dec/2026 09:14:40] "GET /api/v1/requests/ HTTP/1.1" 200 14230
+Bad Request: /api/v1/requests/
+[26/Dec/2026 09:14:40] "POST /api/v1/requests/ HTTP/1.1" 400 11966
+Method Not Allowed: /api/v1/requests/1/approve/
+[26/Dec/2026 09:14:42] "GET /api/v1/requests/1/approve/ HTTP/1.1" 405 11367
+[26/Dec/2026 09:14:42] "POST /api/v1/requests/1/approve/ HTTP/1.1" 200 12219
+[26/Dec/2026 09:14:43] "GET /api/v1/requests/ HTTP/1.1" 200 14231
+[26/Dec/2026 09:14:43] "POST /api/v1/requests/ HTTP/1.1" 201 12628
+[26/Dec/2026 09:14:44] "GET /api/v1/requests/?status=APPROVED HTTP/1.1" 200 14444
+[26/Dec/2026 09:14:45] "GET /api/v1/requests/?search=CloudNine HTTP/1.1" 200 14456
+[26/Dec/2026 09:14:47] "GET /api/v1/requests/ HTTP/1.1" 200 15164
+Forbidden: /api/v1/requests/
+[26/Dec/2026 09:14:47] "POST /api/v1/requests/ HTTP/1.1" 403 6025
+[26/Dec/2026 09:14:49] "GET /api-auth/login/ HTTP/1.1" 200 2700
+[26/Dec/2026 09:14:50] "POST /api-auth/login/ HTTP/1.1" 302 0
+[26/Dec/2026 09:14:50] "GET /api/v1/ HTTP/1.1" 200 105
+[26/Dec/2026 09:14:50] "GET /api-auth/login/ HTTP/1.1" 200 2700
+[26/Dec/2026 09:14:52] "POST /api-auth/login/ HTTP/1.1" 302 0
+[26/Dec/2026 09:14:52] "GET /api/v1/ HTTP/1.1" 200 105
+[26/Dec/2026 09:14:52] "GET /api/v1/ HTTP/1.1" 200 105
+[26/Dec/2026 09:14:52] "GET /api/v1/students/ HTTP/1.1" 200 265
+[26/Dec/2026 09:14:52] "POST /api/v1/requests/ HTTP/1.1" 201 343
+[26/Dec/2026 09:14:52] "GET /api/v1/requests/3/ HTTP/1.1" 200 343
+[26/Dec/2026 09:14:52] "PUT /api/v1/requests/3/ HTTP/1.1" 200 350
+[26/Dec/2026 09:14:52] "PATCH /api/v1/requests/3/ HTTP/1.1" 200 344
+Bad Request: /api/v1/requests/
+[26/Dec/2026 09:14:52] "POST /api/v1/requests/ HTTP/1.1" 400 64
+Bad Request: /api/v1/students/1/
+[26/Dec/2026 09:14:52] "PATCH /api/v1/students/1/ HTTP/1.1" 400 65
+Forbidden: /api/v1/requests/3/approve/
+[26/Dec/2026 09:14:52] "POST /api/v1/requests/3/approve/ HTTP/1.1" 403 63
+[26/Dec/2026 09:14:52] "POST /api/v1/requests/3/reject/ HTTP/1.1" 200 408
+Forbidden: /api/v1/requests/3/
+[26/Dec/2026 09:14:52] "DELETE /api/v1/requests/3/ HTTP/1.1" 403 63
+[26/Dec/2026 09:14:52] "DELETE /api/v1/requests/3/ HTTP/1.1" 204 0
+Not Found: /api/v1/requests/3/
+[26/Dec/2026 09:14:52] "GET /api/v1/requests/3/ HTTP/1.1" 404 58

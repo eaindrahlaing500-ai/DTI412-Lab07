@@ -1,0 +1,14 @@
+/api/v1/students/   name=student-list
+    GET: list, POST: create
+/api/v1/students/{pk}/   name=student-detail
+    GET: retrieve, PUT: update, PATCH: partial_update, DELETE: destroy
+/api/v1/requests/   name=internship-request-list
+    GET: list, POST: create
+/api/v1/requests/{pk}/   name=internship-request-detail
+    GET: retrieve, PUT: update, PATCH: partial_update, DELETE: destroy
+/api/v1/requests/{pk}/approve/   name=internship-request-approve-request
+    POST: approve_request
+/api/v1/requests/{pk}/reject/   name=internship-request-reject-request
+    POST: reject_request
+/api/v1/   name=api-root
+    GET: api root

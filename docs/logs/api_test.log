@@ -1,0 +1,200 @@
+> GET /api/v1/   (student1)
+< HTTP 200 OK
+{
+  "students": "http://127.0.0.1:8000/api/v1/students/",
+  "requests": "http://127.0.0.1:8000/api/v1/requests/"
+}
+
+> GET /api/v1/students/   (student1)
+< HTTP 200 OK
+[
+  {
+    "id": 1,
+    "student_id": "6501001",
+    "full_name": "Somchai Jaidee",
+    "email": "student1@example.com",
+    "gpa": "3.45",
+    "major": "Digital Technology"
+  },
+  {
+    "id": 2,
+    "student_id": "6501002",
+    "full_name": "Malee Srisuk",
+    "email": "student2@example.com",
+    "gpa": "3.80",
+    "major": "Computer Science"
+  }
+]
+
+> POST /api/v1/requests/   (student1)
+{
+  "student": 1,
+  "company_name": "DataWorks",
+  "position": "Data Analyst Intern",
+  "start_date": "2027-02-01",
+  "end_date": "2027-06-15"
+}
+< HTTP 201 Created
+{
+  "id": 3,
+  "student": 1,
+  "student_detail": {
+    "id": 1,
+    "student_id": "6501001",
+    "full_name": "Somchai Jaidee",
+    "email": "student1@example.com",
+    "gpa": "3.45",
+    "major": "Digital Technology"
+  },
+  "company_name": "DataWorks",
+  "position": "Data Analyst Intern",
+  "start_date": "2027-02-01",
+  "end_date": "2027-06-15",
+  "status": "PENDING",
+  "created_at": "2026-12-26T02:14:52.713010Z"
+}
+
+> GET /api/v1/requests/3/   (student1)
+< HTTP 200 OK
+{
+  "id": 3,
+  "student": 1,
+  "student_detail": {
+    "id": 1,
+    "student_id": "6501001",
+    "full_name": "Somchai Jaidee",
+    "email": "student1@example.com",
+    "gpa": "3.45",
+    "major": "Digital Technology"
+  },
+  "company_name": "DataWorks",
+  "position": "Data Analyst Intern",
+  "start_date": "2027-02-01",
+  "end_date": "2027-06-15",
+  "status": "PENDING",
+  "created_at": "2026-12-26T02:14:52.713010Z"
+}
+
+> PUT /api/v1/requests/3/   (student1)
+{
+  "student": 1,
+  "company_name": "DataWorks",
+  "position": "Senior Data Analyst Intern",
+  "start_date": "2027-02-01",
+  "end_date": "2027-06-15"
+}
+< HTTP 200 OK
+{
+  "id": 3,
+  "student": 1,
+  "student_detail": {
+    "id": 1,
+    "student_id": "6501001",
+    "full_name": "Somchai Jaidee",
+    "email": "student1@example.com",
+    "gpa": "3.45",
+    "major": "Digital Technology"
+  },
+  "company_name": "DataWorks",
+  "position": "Senior Data Analyst Intern",
+  "start_date": "2027-02-01",
+  "end_date": "2027-06-15",
+  "status": "PENDING",
+  "created_at": "2026-12-26T02:14:52.713010Z"
+}
+
+> PATCH /api/v1/requests/3/   (student1)
+{
+  "position": "Data Engineer Intern"
+}
+< HTTP 200 OK
+{
+  "id": 3,
+  "student": 1,
+  "student_detail": {
+    "id": 1,
+    "student_id": "6501001",
+    "full_name": "Somchai Jaidee",
+    "email": "student1@example.com",
+    "gpa": "3.45",
+    "major": "Digital Technology"
+  },
+  "company_name": "DataWorks",
+  "position": "Data Engineer Intern",
+  "start_date": "2027-02-01",
+  "end_date": "2027-06-15",
+  "status": "PENDING",
+  "created_at": "2026-12-26T02:14:52.713010Z"
+}
+
+> POST /api/v1/requests/   (student1)
+{
+  "student": 1,
+  "company_name": "DataWorks",
+  "position": "Data Analyst Intern",
+  "start_date": "2027-02-01",
+  "end_date": "2027-01-01"
+}
+< HTTP 400 Bad Request
+{
+  "end_date": [
+    "End date must be strictly after the start date."
+  ]
+}
+
+> PATCH /api/v1/students/1/   (student1)
+{
+  "gpa": "1.50"
+}
+< HTTP 400 Bad Request
+{
+  "gpa": [
+    "GPA must be at least 2.00 to apply for an internship."
+  ]
+}
+
+> POST /api/v1/requests/3/approve/   (student1)
+< HTTP 403 Forbidden
+{
+  "detail": "You do not have permission to perform this action."
+}
+
+> POST /api/v1/requests/3/reject/   (advisor1)
+< HTTP 200 OK
+{
+  "message": "Internship request successfully rejected.",
+  "data": {
+    "id": 3,
+    "student": 1,
+    "student_detail": {
+      "id": 1,
+      "student_id": "6501001",
+      "full_name": "Somchai Jaidee",
+      "email": "student1@example.com",
+      "gpa": "3.45",
+      "major": "Digital Technology"
+    },
+    "company_name": "DataWorks",
+    "position": "Data Engineer Intern",
+    "start_date": "2027-02-01",
+    "end_date": "2027-06-15",
+    "status": "REJECTED",
+    "created_at": "2026-12-26T02:14:52.713010Z"
+  }
+}
+
+> DELETE /api/v1/requests/3/   (advisor1)
+< HTTP 403 Forbidden
+{
+  "detail": "You do not have permission to perform this action."
+}
+
+> DELETE /api/v1/requests/3/   (student1)
+< HTTP 204 No Content
+
+> GET /api/v1/requests/3/   (student1)
+< HTTP 404 Not Found
+{
+  "detail": "No InternshipRequest matches the given query."
+}
+

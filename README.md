@@ -1,42 +1,43 @@
-# DTI412 Lab 06 – RESTful API with Django REST Framework
+# DTI412 Lab 07 - CRUD API with DRF ModelViewSet and Routers
 
-Smart Internship Management System — REST API layer built with Django REST Framework (DRF).
-
-## Features
-- `rest_framework` registered in `config/settings.py` (Session + Basic authentication)
-- `InternshipRequestSerializer` (ModelSerializer) in `internships/serializers.py`
-- Part 3 explicit `APIView` in `internships/views_apiview.py` (served at `/api/v0/internships/`)
-- Part 4 Generic Views (`ListCreateAPIView`, `RetrieveUpdateDestroyAPIView`) in `internships/views.py`
-- Extra credit:
-  - **A** nested `student` object (`id`, `username`, `email`, `role`)
-  - **B** `?status=APPROVED` filtering via `get_queryset()`
-  - **C** `validate()` rejects `start_date >= end_date` with 400
+Smart Internship Management System, extended from Lab 06 with nested serializers,
+ModelViewSets, custom actions and a DefaultRouter.
 
 ## Endpoints
-| Method | URL | Result |
+
+| Method | URL | Who |
 |---|---|---|
-| GET | `/api/v1/internships/` | 200 list |
-| POST | `/api/v1/internships/` | 201 created (auth required) |
-| GET | `/api/v1/internships/<id>/` | 200 detail / 404 |
-| PUT / PATCH | `/api/v1/internships/<id>/` | 200 updated |
-| DELETE | `/api/v1/internships/<id>/` | 204 No Content |
+| GET | `/api/v1/` | API root |
+| GET, POST | `/api/v1/students/` | read: logged-in users, create: students |
+| GET, PUT, PATCH, DELETE | `/api/v1/students/<id>/` | write: owner |
+| GET, POST | `/api/v1/requests/` | read: logged-in users, create: students |
+| GET, PUT, PATCH, DELETE | `/api/v1/requests/<id>/` | write: owner |
+| POST | `/api/v1/requests/<id>/approve/` and `/reject/` | advisors and admins |
+
+Filter with `?status=APPROVED` and search companies with `?search=TechCorp`.
 
 ## Run locally
+
 ```powershell
 python -m venv venv
 venv\Scripts\activate
 python -m pip install -r requirements.txt
 python manage.py migrate
-python manage.py shell < seed_dev_user.py   # creates dev user student1
+python manage.py shell -c "exec(open('seed_dev_user.py').read())"
 python manage.py runserver
 ```
-Open http://127.0.0.1:8000/api/v1/internships/ and log in via `/api-auth/login/`
-(or use Basic Auth in Postman with the dev user from `seed_dev_user.py`).
 
-Example POST body:
+Use a new database; Lab 06 data is not converted. Log in at `/api-auth/login/` with a
+user from `seed_dev_user.py`. Run the tests with `python manage.py test`.
+
+## Example request body
+
 ```json
-{"company_name": "Agoda Services", "position": "Backend Developer Intern",
+{"student": 1, "company_name": "TechCorp", "position": "Backend Developer Intern",
  "start_date": "2027-01-10", "end_date": "2027-05-30"}
 ```
 
-Screenshots, logs (`docs/logs/`) and the lab report are in [`docs/`](docs/).
+Send `student_detail` (`student_id`, `gpa`, `major`) instead of `student` to create or
+update your profile in the same request.
+
+The lab report, logs and screenshots are in `docs/`.
