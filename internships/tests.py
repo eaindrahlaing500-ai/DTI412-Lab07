@@ -27,7 +27,7 @@ class InternshipApiTests(APITestCase):
         return {'company_name': 'TechCorp', 'position': 'Intern',
                 'start_date': '2027-01-10', 'end_date': '2027-05-30', **extra}
 
-    def profile_data(self, **extra):
+    def nested(self, **extra):
         return {'student_id': 'S003', 'gpa': '3.50', 'major': 'CS', **extra}
 
     def post(self, data, url=REQUESTS):
@@ -69,24 +69,65 @@ class InternshipApiTests(APITestCase):
 
     def test_gpa_minimum(self):
         self.client.force_authenticate(self.newbie)
-        self.assertEqual(self.post(self.profile_data(gpa='1.99'), STUDENTS).status_code, 400)
-        self.assertEqual(self.post(self.profile_data(gpa='2.00'), STUDENTS).status_code, 201)
+        self.assertEqual(self.post(self.nested(gpa='1.99'), STUDENTS).status_code, 400)
+        self.assertEqual(self.post(self.nested(gpa='2.00'), STUDENTS).status_code, 201)
 
     def test_second_profile_rejected(self):
-        self.assertEqual(self.post(self.profile_data(), STUDENTS).status_code, 400)
+        self.assertEqual(self.post(self.nested(), STUDENTS).status_code, 400)
+
+    # Challenge A
+    def test_nested_create_makes_profile(self):
+        self.client.force_authenticate(self.newbie)
+        r = self.post(self.payload(student_detail=self.nested()))
+        self.assertEqual(r.status_code, 201)
+        self.assertEqual(self.newbie.student_profile.student_id, 'S003')
+
+    def test_nested_update_changes_profile(self):
+        r = self.client.patch(self.url, {'student_detail': {'major': 'AI'}}, format='json')
+        self.assertEqual(r.status_code, 200)
+        self.profile.refresh_from_db()
+        self.assertEqual((self.profile.major, self.profile.student_id), ('AI', 'S001'))
+
+    def test_get_response_can_be_put_back(self):
+        data = self.client.get(self.url).json()
+        self.assertEqual(self.client.put(self.url, data, format='json').status_code, 200)
+
+    def test_nested_errors(self):
+        for extra in ({}, {'student_detail': self.nested(student_id='S002')},
+                      {'student_detail': self.nested(gpa='1.00')},
+                      {'student': self.other_profile.pk, 'student_detail': self.nested()}):
+            self.assertEqual(self.post(self.payload(**extra)).status_code, 400, extra)
+
+    # Challenge B
+    def test_filter_and_search(self):
+        InternshipRequest.objects.create(
+            student=self.profile, status='APPROVED', **self.payload(company_name='DataWorks'))
+        for query, names in (('status=APPROVED', ['DataWorks']), ('search=techcorp', ['TechCorp']),
+                             ('status=APPROVED&search=TechCorp', [])):
+            r = self.client.get(f'{REQUESTS}?{query}')
+            self.assertEqual([i['company_name'] for i in r.data], names)
+
+    # Challenge C
+    def test_anonymous_has_no_access(self):
+        self.client.force_authenticate(None)
+        self.assertEqual(self.client.get(REQUESTS).status_code, 403)
+
+    def test_other_users_can_only_read(self):
+        for user in (self.other, self.advisor):
+            self.client.force_authenticate(user)
+            self.assertEqual(self.client.get(self.url).status_code, 200)
+            self.assertEqual(self.client.patch(self.url, {'position': 'X'}, format='json').status_code, 403)
+            self.assertEqual(self.client.delete(self.url).status_code, 403)
+            self.assertEqual(self.post(self.payload(student=self.profile.pk)).status_code, 403)
+
+    def test_owner_cannot_reassign_request(self):
+        r = self.client.patch(self.url, {'student': self.other_profile.pk}, format='json')
+        self.assertEqual(r.status_code, 403)
 
     # Custom actions
-    def test_approve_and_reject(self):
+    def test_only_advisor_can_approve_or_reject(self):
+        self.assertEqual(self.post({}, self.url + 'approve/').status_code, 403)
         self.client.force_authenticate(self.advisor)
         for name, expected in (('approve', 'APPROVED'), ('reject', 'REJECTED')):
             r = self.post({}, f'{self.url}{name}/')
             self.assertEqual((r.status_code, r.data['data']['status']), (200, expected))
-
-    def test_actions_only_accept_post(self):
-        self.assertEqual(self.client.get(self.url + 'approve/').status_code, 405)
-
-    # Access
-    def test_anonymous_cannot_write(self):
-        self.client.force_authenticate(None)
-        self.assertEqual(self.client.get(REQUESTS).status_code, 200)
-        self.assertEqual(self.post(self.payload(student=self.profile.pk)).status_code, 403)

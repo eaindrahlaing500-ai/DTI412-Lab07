@@ -5,16 +5,16 @@ ModelViewSets, custom actions and a DefaultRouter.
 
 ## Endpoints
 
-| Method | URL | Purpose |
+| Method | URL | Who |
 |---|---|---|
 | GET | `/api/v1/` | API root |
-| GET, POST | `/api/v1/students/` | list and create student profiles |
-| GET, PUT, PATCH, DELETE | `/api/v1/students/<id>/` | one student profile |
-| GET, POST | `/api/v1/requests/` | list and create internship requests |
-| GET, PUT, PATCH, DELETE | `/api/v1/requests/<id>/` | one internship request |
-| POST | `/api/v1/requests/<id>/approve/` and `/reject/` | change the request status |
+| GET, POST | `/api/v1/students/` | read: logged-in users, create: students |
+| GET, PUT, PATCH, DELETE | `/api/v1/students/<id>/` | write: owner |
+| GET, POST | `/api/v1/requests/` | read: logged-in users, create: students |
+| GET, PUT, PATCH, DELETE | `/api/v1/requests/<id>/` | write: owner |
+| POST | `/api/v1/requests/<id>/approve/` and `/reject/` | advisors and admins |
 
-Creating and changing data needs a login.
+Filter with `?status=APPROVED` and search companies with `?search=TechCorp`.
 
 ## Run locally
 
@@ -37,7 +37,7 @@ user from `seed_dev_user.py`. Run the tests with `python manage.py test`.
  "start_date": "2027-01-10", "end_date": "2027-05-30"}
 ```
 
-`student` is the ID of a student profile. The response includes the full profile in
-`student_detail`.
+Send `student_detail` (`student_id`, `gpa`, `major`) instead of `student` to create or
+update your profile in the same request.
 
 The lab report, logs and screenshots are in `docs/`.
