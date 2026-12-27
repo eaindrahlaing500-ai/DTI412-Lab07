@@ -1,8 +1,8 @@
 > GET /api/v1/   (student1)
 < HTTP 200 OK
 {
-  "students": "http://127.0.0.1:8001/api/v1/students/",
-  "requests": "http://127.0.0.1:8001/api/v1/requests/"
+  "students": "http://127.0.0.1:8000/api/v1/students/",
+  "requests": "http://127.0.0.1:8000/api/v1/requests/"
 }
 
 > GET /api/v1/students/   (student1)
@@ -15,6 +15,14 @@
     "email": "student1@example.com",
     "gpa": "3.45",
     "major": "Digital Technology"
+  },
+  {
+    "id": 2,
+    "student_id": "6501002",
+    "full_name": "Malee Srisuk",
+    "email": "student2@example.com",
+    "gpa": "3.80",
+    "major": "Computer Science"
   }
 ]
 
@@ -28,7 +36,7 @@
 }
 < HTTP 201 Created
 {
-  "id": 2,
+  "id": 3,
   "student": 1,
   "student_detail": {
     "id": 1,
@@ -43,13 +51,13 @@
   "start_date": "2027-02-01",
   "end_date": "2027-06-15",
   "status": "PENDING",
-  "created_at": "2026-12-26T03:32:00.345499Z"
+  "created_at": "2026-12-26T02:14:52.713010Z"
 }
 
-> GET /api/v1/requests/2/   (student1)
+> GET /api/v1/requests/3/   (student1)
 < HTTP 200 OK
 {
-  "id": 2,
+  "id": 3,
   "student": 1,
   "student_detail": {
     "id": 1,
@@ -64,10 +72,10 @@
   "start_date": "2027-02-01",
   "end_date": "2027-06-15",
   "status": "PENDING",
-  "created_at": "2026-12-26T03:32:00.345499Z"
+  "created_at": "2026-12-26T02:14:52.713010Z"
 }
 
-> PUT /api/v1/requests/2/   (student1)
+> PUT /api/v1/requests/3/   (student1)
 {
   "student": 1,
   "company_name": "DataWorks",
@@ -77,7 +85,7 @@
 }
 < HTTP 200 OK
 {
-  "id": 2,
+  "id": 3,
   "student": 1,
   "student_detail": {
     "id": 1,
@@ -92,16 +100,16 @@
   "start_date": "2027-02-01",
   "end_date": "2027-06-15",
   "status": "PENDING",
-  "created_at": "2026-12-26T03:32:00.345499Z"
+  "created_at": "2026-12-26T02:14:52.713010Z"
 }
 
-> PATCH /api/v1/requests/2/   (student1)
+> PATCH /api/v1/requests/3/   (student1)
 {
   "position": "Data Engineer Intern"
 }
 < HTTP 200 OK
 {
-  "id": 2,
+  "id": 3,
   "student": 1,
   "student_detail": {
     "id": 1,
@@ -116,7 +124,7 @@
   "start_date": "2027-02-01",
   "end_date": "2027-06-15",
   "status": "PENDING",
-  "created_at": "2026-12-26T03:32:00.345499Z"
+  "created_at": "2026-12-26T02:14:52.713010Z"
 }
 
 > POST /api/v1/requests/   (student1)
@@ -145,12 +153,18 @@
   ]
 }
 
-> POST /api/v1/requests/2/reject/   (advisor1)
+> POST /api/v1/requests/3/approve/   (student1)
+< HTTP 403 Forbidden
+{
+  "detail": "You do not have permission to perform this action."
+}
+
+> POST /api/v1/requests/3/reject/   (advisor1)
 < HTTP 200 OK
 {
   "message": "Internship request successfully rejected.",
   "data": {
-    "id": 2,
+    "id": 3,
     "student": 1,
     "student_detail": {
       "id": 1,
@@ -165,14 +179,20 @@
     "start_date": "2027-02-01",
     "end_date": "2027-06-15",
     "status": "REJECTED",
-    "created_at": "2026-12-26T03:32:00.345499Z"
+    "created_at": "2026-12-26T02:14:52.713010Z"
   }
 }
 
-> DELETE /api/v1/requests/2/   (student1)
+> DELETE /api/v1/requests/3/   (advisor1)
+< HTTP 403 Forbidden
+{
+  "detail": "You do not have permission to perform this action."
+}
+
+> DELETE /api/v1/requests/3/   (student1)
 < HTTP 204 No Content
 
-> GET /api/v1/requests/2/   (student1)
+> GET /api/v1/requests/3/   (student1)
 < HTTP 404 Not Found
 {
   "detail": "No InternshipRequest matches the given query."

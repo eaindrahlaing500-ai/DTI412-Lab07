@@ -1,13 +1,19 @@
 > python manage.py test -v 2
-test_actions_only_accept_post ... ok
-test_anonymous_cannot_write ... ok
-test_approve_and_reject ... ok
+test_anonymous_has_no_access ... ok
 test_end_date_must_be_after_start_date ... ok
+test_filter_and_search ... ok
 test_full_crud ... ok
+test_get_response_can_be_put_back ... ok
 test_gpa_minimum ... ok
 test_list_has_no_n_plus_one_queries ... ok
+test_nested_create_makes_profile ... ok
+test_nested_errors ... ok
+test_nested_update_changes_profile ... ok
+test_only_advisor_can_approve_or_reject ... ok
+test_other_users_can_only_read ... ok
+test_owner_cannot_reassign_request ... ok
 test_patch_checks_date_against_stored_value ... ok
 test_second_profile_rejected ... ok
 test_status_is_read_only ... ok
-Ran 10 tests in 0.323s
+Ran 16 tests in 0.200s
 OK
